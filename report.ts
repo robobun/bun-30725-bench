@@ -1,5 +1,6 @@
-// Aggregates results/*.jsonl into a base-vs-PR comparison table (medians).
+// Aggregates results/*.jsonl into base-vs-PR comparison tables (medians).
 import { readdirSync, readFileSync } from "node:fs";
+import { SCENARIOS } from "./scenarios";
 
 const dir = process.argv[2] ?? "results";
 
@@ -28,45 +29,66 @@ function pick(rows: Row[], path: string): number[] {
   return rows.map(r => path.split(".").reduce((o, k) => o?.[k], r)).filter(v => typeof v === "number");
 }
 
-console.log(`\n# bun#30725 benchmark (medians of ${byScenario.values().next().value?.base.length ?? 0} runs)\n`);
-
-for (const scenario of ["hello", "express"]) {
-  const b = byScenario.get(scenario);
-  if (!b) continue;
-  console.log(`## ${scenario}\n`);
+function table(header: string, rows: [string, string, string][]) {
+  console.log(`### ${header}\n`);
   console.log("| metric | baseline | PR |");
   console.log("|---|---|---|");
-  const metrics: [string, string, number][] = [
-    ["RPS before idle", "load_before_idle.rps", 0],
-    ["RTT p50 before idle (ms)", "load_before_idle.p50ms", 2],
-    ["RTT p99 before idle (ms)", "load_before_idle.p99ms", 2],
-    ["RPS after idle", "load_after_idle.rps", 0],
-    ["RTT p50 after idle (ms)", "load_after_idle.p50ms", 2],
-    ["RTT p99 after idle (ms)", "load_after_idle.p99ms", 2],
-    ["CPU during idle (s)", "idle.cpuSecs", 3],
-    ["RSS at idle start (MB)", "idle.rssStartMB", 1],
-    ["RSS at idle end (MB)", "idle.rssEndMB", 1],
-  ];
-  for (const [label, path, d] of metrics) {
-    console.log(`| ${label} | ${fmt(median(pick(b.base, path)), d)} | ${fmt(median(pick(b.pr, path)), d)} |`);
+  for (const [label, b, p] of rows) console.log(`| ${label} | ${b} | ${p} |`);
+  console.log("");
+}
+
+const runsPerVariant = byScenario.values().next().value?.base.length ?? 0;
+console.log(`\n# bun#30725 benchmark — medians of ${runsPerVariant} run(s) per variant\n`);
+
+const kinds: Record<string, string[]> = { server: [], ws: [], cli: [], oneshot: [] };
+for (const name of Object.keys(SCENARIOS)) {
+  if (byScenario.has(name)) kinds[SCENARIOS[name].kind].push(name);
+}
+
+for (const name of [...kinds.server, ...kinds.ws]) {
+  const b = byScenario.get(name)!;
+  const isWs = SCENARIOS[name].kind === "ws";
+  const pre = isWs ? "burst" : "load";
+  const m = (rows: Row[], path: string, d = 2) => fmt(median(pick(rows, path)), d);
+  table(name, [
+    ...(isWs ? [] : [["RPS before idle", m(b.base, "load_before_idle.rps", 0), m(b.pr, "load_before_idle.rps", 0)] as [string, string, string]]),
+    [`RTT p50 before idle (ms)`, m(b.base, `${pre}_before_idle.p50ms`), m(b.pr, `${pre}_before_idle.p50ms`)],
+    [`RTT p99 before idle (ms)`, m(b.base, `${pre}_before_idle.p99ms`), m(b.pr, `${pre}_before_idle.p99ms`)],
+    ...(isWs ? [] : [["RPS after idle", m(b.base, "load_after_idle.rps", 0), m(b.pr, "load_after_idle.rps", 0)] as [string, string, string]]),
+    [`RTT p50 after idle (ms)`, m(b.base, `${pre}_after_idle.p50ms`), m(b.pr, `${pre}_after_idle.p50ms`)],
+    [`RTT p99 after idle (ms)`, m(b.base, `${pre}_after_idle.p99ms`), m(b.pr, `${pre}_after_idle.p99ms`)],
+    ["CPU during idle (s)", m(b.base, "idle.cpuSecs", 3), m(b.pr, "idle.cpuSecs", 3)],
+    ["RSS at idle start (MB)", m(b.base, "idle.rssStartMB", 1), m(b.pr, "idle.rssStartMB", 1)],
+    ["RSS at idle end (MB)", m(b.base, "idle.rssEndMB", 1), m(b.pr, "idle.rssEndMB", 1)],
+  ]);
+}
+
+if (kinds.cli.length) {
+  console.log("### long-lived CLI / duty-cycle scenarios\n");
+  console.log("| scenario | CPU base (s) | CPU PR (s) | RSS@end base (MB) | RSS@end PR (MB) |");
+  console.log("|---|---|---|---|---|");
+  for (const name of kinds.cli) {
+    const b = byScenario.get(name)!;
+    console.log(
+      `| ${name} | ${fmt(median(pick(b.base, "totalCpuSecs")), 3)} | ${fmt(median(pick(b.pr, "totalCpuSecs")), 3)} | ` +
+      `${fmt(median(pick(b.base, "rssAtEndMB")))} | ${fmt(median(pick(b.pr, "rssAtEndMB")))} |`,
+    );
   }
   console.log("");
 }
 
-for (const scenario of ["cli-burst", "cli-pure"]) {
-  const b = byScenario.get(scenario);
-  if (!b) continue;
-  console.log(`## ${scenario}\n`);
-  console.log("| metric | baseline | PR |");
-  console.log("|---|---|---|");
-  const metrics: [string, string, number][] = [
-    ["total CPU (s)", "totalCpuSecs", 3],
-    ["RSS at 10 s (MB)", "rssAt10s", 1],
-    ["RSS at end (MB)", "rssAtEndMB", 1],
-  ];
-  for (const [label, path, d] of metrics) {
-    console.log(`| ${label} | ${fmt(median(pick(b.base, path)), d)} | ${fmt(median(pick(b.pr, path)), d)} |`);
+if (kinds.oneshot.length) {
+  console.log("### oneshot scenarios (fixed work — parity expected)\n");
+  console.log("| scenario | wall base (ms) | wall PR (ms) | cpu base (ms) | cpu PR (ms) | maxRSS base (MB) | maxRSS PR (MB) |");
+  console.log("|---|---|---|---|---|---|---|");
+  for (const name of kinds.oneshot) {
+    const b = byScenario.get(name)!;
+    const m = (rows: Row[], p: string, d = 0) => fmt(median(pick(rows, p)), d);
+    const cpu = (rows: Row[]) => fmt(median(rows.map(r => (r.userMs ?? 0) + (r.sysMs ?? 0))), 0);
+    console.log(
+      `| ${name} | ${m(b.base, "wallMs")} | ${m(b.pr, "wallMs")} | ${cpu(b.base)} | ${cpu(b.pr)} | ` +
+      `${m(b.base, "maxRSSMB", 1)} | ${m(b.pr, "maxRSSMB", 1)} |`,
+    );
   }
-  const ws = (rows: Row[]) => rows[rows.length - 1]?.workload ?? "";
-  console.log(`\nfinal workload line — baseline: \`${ws(b.base)}\` · PR: \`${ws(b.pr)}\`\n`);
+  console.log("");
 }

@@ -4,9 +4,16 @@ cd "$(dirname "$0")"
 
 PR=30725
 REPO=https://github.com/oven-sh/bun
-RUNS="${RUNS:-3}"
+RUNS="${RUNS:-2}"
+ONLY="${ONLY:-}"          # glob filter, e.g. ONLY='server-*' or ONLY='cli-*'
 SKIP_BUILD=0
-[[ "${1:-}" == "--skip-build" ]] && SKIP_BUILD=1
+for arg in "$@"; do
+  case "$arg" in
+    --skip-build) SKIP_BUILD=1 ;;
+    --quick) export IDLE_SECS="${IDLE_SECS:-45}" LOAD_SECS="${LOAD_SECS:-8}" RUNS=1 ;;
+    --only=*) ONLY="${arg#--only=}" ;;
+  esac
+done
 
 if [[ $SKIP_BUILD -eq 0 ]]; then
   if [[ ! -d bun-src ]]; then
@@ -16,7 +23,7 @@ if [[ $SKIP_BUILD -eq 0 ]]; then
   pushd bun-src >/dev/null
   git fetch origin "pull/$PR/head:pr-$PR" --force
   git checkout "pr-$PR"
-  git checkout -- . && git clean -fd src test 2>/dev/null || true
+  git checkout -- .
 
   echo "==> Building PR binary (release)"
   bun run build:release --build-dir=build/release-pr
@@ -27,7 +34,7 @@ if [[ $SKIP_BUILD -eq 0 ]]; then
   echo "==> Building baseline binary (release)"
   bun run build:release --build-dir=build/release-base
 
-  git checkout -- . # restore tree to PR head
+  git checkout -- .
   popd >/dev/null
 
   export BUN_PR_BIN="$PWD/bun-src/build/release-pr/bun"
@@ -43,19 +50,27 @@ echo "==> baseline: $("$BUN_BASE_BIN" --version) ($BUN_BASE_BIN)"
 echo "==> Installing bench deps (express)"
 bun install --silent
 
+mapfile -t SCENARIOS < <(bun scenarios.ts --list)
+if [[ -n "$ONLY" ]]; then
+  mapfile -t SCENARIOS < <(printf '%s\n' "${SCENARIOS[@]}" | while read -r s; do [[ $s == $ONLY ]] && echo "$s"; done)
+fi
+echo "==> ${#SCENARIOS[@]} scenarios × 2 variants × $RUNS runs"
+
 mkdir -p results
 rm -f results/*.jsonl
 
 for run in $(seq 1 "$RUNS"); do
   for variant in base pr; do
     bin_var="BUN_BASE_BIN"; [[ $variant == pr ]] && bin_var="BUN_PR_BIN"
-    for scenario in hello express cli-burst cli-pure; do
+    for scenario in "${SCENARIOS[@]}"; do
       echo "==> run $run/$RUNS  $variant  $scenario"
-      bun driver.ts --bin "${!bin_var}" --variant "$variant" --scenario "$scenario" \
-        >> "results/$scenario.jsonl"
+      if ! bun driver.ts --bin "${!bin_var}" --variant "$variant" --scenario "$scenario" \
+          >> "results/$scenario.jsonl"; then
+        echo "    !! $scenario failed (continuing)"
+      fi
     done
   done
 done
 
 echo ""
-bun report.ts results
+bun report.ts results | tee results/report.md
