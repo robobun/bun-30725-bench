@@ -1,0 +1,2 @@
+{"scenario":"duty-1s-busy-2s-pause","variant":"base","idleSecs":60,"totalCpuSecs":21.09,"rssAt10sMB":94.8,"rssAtEndMB":64.3,"workload":"sink=true rssMB=58.4"}
+{"scenario":"duty-1s-busy-2s-pause","variant":"pr","idleSecs":60,"totalCpuSecs":21.61,"rssAt10sMB":95.1,"rssAtEndMB":40.7,"workload":"sink=true rssMB=36.5"}

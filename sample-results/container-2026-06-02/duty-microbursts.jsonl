@@ -1,0 +1,2 @@
+{"scenario":"duty-microbursts","variant":"base","idleSecs":60,"totalCpuSecs":6.86,"rssAt10sMB":40.5,"rssAtEndMB":54.4,"workload":"sink=true rssMB=40.0"}
+{"scenario":"duty-microbursts","variant":"pr","idleSecs":60,"totalCpuSecs":6.4,"rssAt10sMB":40.8,"rssAtEndMB":55.3,"workload":"sink=true rssMB=38.3"}

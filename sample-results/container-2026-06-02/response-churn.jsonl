@@ -1,0 +1,2 @@
+{"scenario":"response-churn","variant":"base","wallMs":153.8,"userMs":126,"sysMs":31,"maxRSSMB":85.8,"exit":0,"workload":"sink=11520"}
+{"scenario":"response-churn","variant":"pr","wallMs":140.4,"userMs":104,"sysMs":31,"maxRSSMB":86.9,"exit":0,"workload":"sink=11520"}

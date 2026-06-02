@@ -1,0 +1,2 @@
+{"scenario":"alloc-ropes","variant":"base","wallMs":82,"userMs":52,"sysMs":38,"maxRSSMB":84.8,"exit":0,"workload":"sink=160000"}
+{"scenario":"alloc-ropes","variant":"pr","wallMs":75.3,"userMs":51,"sysMs":30,"maxRSSMB":84.9,"exit":0,"workload":"sink=160000"}

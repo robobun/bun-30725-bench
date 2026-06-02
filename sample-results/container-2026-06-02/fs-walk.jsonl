@@ -1,0 +1,2 @@
+{"scenario":"fs-walk","variant":"base","wallMs":47.3,"userMs":27,"sysMs":18,"maxRSSMB":38.8,"exit":0,"workload":"files=615"}
+{"scenario":"fs-walk","variant":"pr","wallMs":51.5,"userMs":20,"sysMs":15,"maxRSSMB":36.9,"exit":0,"workload":"files=615"}

@@ -1,0 +1,2 @@
+{"scenario":"cli-pending-promise-idle","variant":"base","idleSecs":60,"totalCpuSecs":0.13,"rssAt10sMB":33.2,"rssAtEndMB":33.1,"workload":"rssMB=32.8"}
+{"scenario":"cli-pending-promise-idle","variant":"pr","idleSecs":60,"totalCpuSecs":0.13,"rssAt10sMB":32.9,"rssAtEndMB":32.8,"workload":"rssMB=30.8"}

@@ -1,0 +1,2 @@
+{"scenario":"alloc-mixed-lifetimes","variant":"base","wallMs":61.1,"userMs":46,"sysMs":29,"maxRSSMB":74.8,"exit":0,"workload":"sink=100000 window=5000"}
+{"scenario":"alloc-mixed-lifetimes","variant":"pr","wallMs":86.8,"userMs":60,"sysMs":43,"maxRSSMB":74.9,"exit":0,"workload":"sink=100000 window=5000"}

@@ -1,0 +1,2 @@
+{"scenario":"cli-child-idle","variant":"base","idleSecs":60,"totalCpuSecs":0.13,"rssAt10sMB":33.8,"rssAtEndMB":33.5,"workload":"rssMB=32.7"}
+{"scenario":"cli-child-idle","variant":"pr","idleSecs":60,"totalCpuSecs":0.12,"rssAt10sMB":33.5,"rssAtEndMB":33.3,"workload":"rssMB=32.7"}

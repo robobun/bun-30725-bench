@@ -1,0 +1,2 @@
+{"scenario":"textencoder-churn","variant":"base","wallMs":198.8,"userMs":162,"sysMs":43,"maxRSSMB":100.9,"exit":0,"workload":"sink=44650"}
+{"scenario":"textencoder-churn","variant":"pr","wallMs":218.4,"userMs":171,"sysMs":48,"maxRSSMB":100,"exit":0,"workload":"sink=44650"}

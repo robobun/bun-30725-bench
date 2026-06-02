@@ -1,0 +1,2 @@
+{"scenario":"json-roundtrip","variant":"base","wallMs":5806.4,"userMs":5765,"sysMs":182,"maxRSSMB":86.2,"exit":0,"workload":"sink=10000000"}
+{"scenario":"json-roundtrip","variant":"pr","wallMs":6952.1,"userMs":6728,"sysMs":250,"maxRSSMB":89.9,"exit":0,"workload":"sink=10000000"}

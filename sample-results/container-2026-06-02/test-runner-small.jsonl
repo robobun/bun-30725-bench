@@ -1,0 +1,2 @@
+{"scenario":"test-runner-small","variant":"base","wallMs":73.9,"userMs":35,"sysMs":26,"maxRSSMB":39.8,"exit":0,"workload":"exit=0"}
+{"scenario":"test-runner-small","variant":"pr","wallMs":59.7,"userMs":29,"sysMs":18,"maxRSSMB":39.9,"exit":0,"workload":"exit=0"}

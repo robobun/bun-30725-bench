@@ -1,0 +1,2 @@
+{"scenario":"alloc-objects","variant":"base","wallMs":3075,"userMs":3150,"sysMs":237,"maxRSSMB":99.8,"exit":0,"workload":"sink=30000000"}
+{"scenario":"alloc-objects","variant":"pr","wallMs":3384.8,"userMs":3388,"sysMs":225,"maxRSSMB":99.8,"exit":0,"workload":"sink=30000000"}

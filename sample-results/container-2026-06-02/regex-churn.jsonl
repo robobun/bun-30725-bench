@@ -1,0 +1,2 @@
+{"scenario":"regex-churn","variant":"base","wallMs":441.5,"userMs":432,"sysMs":37,"maxRSSMB":72.8,"exit":0,"workload":"sink=2000000"}
+{"scenario":"regex-churn","variant":"pr","wallMs":472.9,"userMs":445,"sysMs":35,"maxRSSMB":73.9,"exit":0,"workload":"sink=2000000"}

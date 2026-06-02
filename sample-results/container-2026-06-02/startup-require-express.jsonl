@@ -1,0 +1,2 @@
+{"scenario":"startup-require-express","variant":"base","wallMs":140.8,"userMs":124,"sysMs":23,"maxRSSMB":49.9,"exit":0,"workload":"loaded"}
+{"scenario":"startup-require-express","variant":"pr","wallMs":117.9,"userMs":90,"sysMs":18,"maxRSSMB":50,"exit":0,"workload":"loaded"}

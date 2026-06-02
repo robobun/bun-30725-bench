@@ -1,0 +1,2 @@
+{"scenario":"alloc-classes","variant":"base","wallMs":66.3,"userMs":47,"sysMs":30,"maxRSSMB":71.9,"exit":0,"workload":"sink=4950000"}
+{"scenario":"alloc-classes","variant":"pr","wallMs":63.3,"userMs":44,"sysMs":28,"maxRSSMB":70.8,"exit":0,"workload":"sink=4950000"}

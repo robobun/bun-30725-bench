@@ -1,0 +1,2 @@
+{"scenario":"server-bun-hello","variant":"base","load_before_idle":{"rps":71352,"p50ms":0.18,"p99ms":0.9,"errors":0},"load_after_idle":{"rps":70174,"p50ms":0.19,"p99ms":0.93,"errors":0},"idle":{"secs":60,"cpuSecs":0.08,"rssStartMB":40,"rssEndMB":39.9}}
+{"scenario":"server-bun-hello","variant":"pr","load_before_idle":{"rps":55627,"p50ms":0.23,"p99ms":1.22,"errors":0},"load_after_idle":{"rps":72232,"p50ms":0.19,"p99ms":0.92,"errors":0},"idle":{"secs":60,"cpuSecs":0.1,"rssStartMB":40,"rssEndMB":39.4}}

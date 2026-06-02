@@ -1,0 +1,2 @@
+{"scenario":"alloc-buffers","variant":"base","wallMs":110.2,"userMs":88,"sysMs":35,"maxRSSMB":65.7,"exit":0,"workload":"sink=12742320"}
+{"scenario":"alloc-buffers","variant":"pr","wallMs":120.3,"userMs":94,"sysMs":43,"maxRSSMB":66.8,"exit":0,"workload":"sink=12742320"}

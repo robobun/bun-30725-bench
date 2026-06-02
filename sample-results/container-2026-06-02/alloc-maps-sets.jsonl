@@ -1,0 +1,2 @@
+{"scenario":"alloc-maps-sets","variant":"base","wallMs":378,"userMs":341,"sysMs":80,"maxRSSMB":79.4,"exit":0,"workload":"sink=4000000"}
+{"scenario":"alloc-maps-sets","variant":"pr","wallMs":451.2,"userMs":404,"sysMs":96,"maxRSSMB":77.2,"exit":0,"workload":"sink=4000000"}

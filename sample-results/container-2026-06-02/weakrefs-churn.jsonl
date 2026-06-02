@@ -1,0 +1,2 @@
+{"scenario":"weakrefs-churn","variant":"base","wallMs":37.1,"userMs":20,"sysMs":12,"maxRSSMB":46.7,"exit":0,"workload":"sink=100000 finalizedSome=true"}
+{"scenario":"weakrefs-churn","variant":"pr","wallMs":46,"userMs":29,"sysMs":10,"maxRSSMB":44.7,"exit":0,"workload":"sink=100000 finalizedSome=true"}

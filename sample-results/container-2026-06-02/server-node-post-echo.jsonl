@@ -1,0 +1,2 @@
+{"scenario":"server-node-post-echo","variant":"base","load_before_idle":{"rps":7534,"p50ms":2.18,"p99ms":5.07,"errors":0},"load_after_idle":{"rps":8834,"p50ms":1.5,"p99ms":4.64,"errors":0},"idle":{"secs":60,"cpuSecs":0.1,"rssStartMB":58,"rssEndMB":57.8}}
+{"scenario":"server-node-post-echo","variant":"pr","load_before_idle":{"rps":6532,"p50ms":2.28,"p99ms":5.93,"errors":0},"load_after_idle":{"rps":6337,"p50ms":2.37,"p99ms":6.63,"errors":0},"idle":{"secs":60,"cpuSecs":0.1,"rssStartMB":58,"rssEndMB":57.8}}

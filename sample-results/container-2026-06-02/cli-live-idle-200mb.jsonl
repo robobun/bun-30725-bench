@@ -1,0 +1,2 @@
+{"scenario":"cli-live-idle-200mb","variant":"base","idleSecs":60,"totalCpuSecs":0.34,"rssAt10sMB":235.3,"rssAtEndMB":234.8,"workload":"heapMB=192.28 rssMB=232.9"}
+{"scenario":"cli-live-idle-200mb","variant":"pr","idleSecs":60,"totalCpuSecs":0.43,"rssAt10sMB":234.7,"rssAtEndMB":234.5,"workload":"heapMB=192.27 rssMB=229.8"}

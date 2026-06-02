@@ -1,0 +1,2 @@
+{"scenario":"cli-jit-warm-idle","variant":"base","idleSecs":60,"totalCpuSecs":0.37,"rssAt10sMB":40.2,"rssAtEndMB":39.8,"workload":"sink=true heapMB=0.20 rssMB=37.8"}
+{"scenario":"cli-jit-warm-idle","variant":"pr","idleSecs":60,"totalCpuSecs":0.53,"rssAt10sMB":39.9,"rssAtEndMB":39.6,"workload":"sink=true heapMB=0.19 rssMB=36.9"}

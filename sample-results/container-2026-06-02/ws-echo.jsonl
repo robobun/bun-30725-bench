@@ -1,0 +1,2 @@
+{"scenario":"ws-echo","variant":"base","burst_before_idle":{"messages":8000,"p50ms":0.2,"p99ms":1.48,"errors":0},"burst_after_idle":{"messages":8000,"p50ms":0.4,"p99ms":2,"errors":0},"idle":{"secs":60,"cpuSecs":0.12,"rssStartMB":40.4,"rssEndMB":40.1}}
+{"scenario":"ws-echo","variant":"pr","burst_before_idle":{"messages":8000,"p50ms":0.4,"p99ms":2.34,"errors":0},"burst_after_idle":{"messages":8000,"p50ms":0.57,"p99ms":4.55,"errors":0},"idle":{"secs":60,"cpuSecs":0.1,"rssStartMB":40,"rssEndMB":39.7}}

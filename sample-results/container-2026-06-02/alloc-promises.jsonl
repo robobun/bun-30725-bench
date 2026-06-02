@@ -1,0 +1,2 @@
+{"scenario":"alloc-promises","variant":"base","wallMs":32.2,"userMs":30,"sysMs":7,"maxRSSMB":47.7,"exit":0,"workload":"sink=75000"}
+{"scenario":"alloc-promises","variant":"pr","wallMs":53.4,"userMs":39,"sysMs":23,"maxRSSMB":46.9,"exit":0,"workload":"sink=75000"}

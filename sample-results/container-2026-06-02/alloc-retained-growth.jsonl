@@ -1,0 +1,2 @@
+{"scenario":"alloc-retained-growth","variant":"base","wallMs":111.8,"userMs":42,"sysMs":89,"maxRSSMB":186.8,"exit":0,"workload":"retainedMB=145"}
+{"scenario":"alloc-retained-growth","variant":"pr","wallMs":133.4,"userMs":58,"sysMs":96,"maxRSSMB":184.8,"exit":0,"workload":"retainedMB=145"}

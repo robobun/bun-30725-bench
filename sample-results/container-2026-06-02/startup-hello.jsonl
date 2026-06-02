@@ -1,0 +1,2 @@
+{"scenario":"startup-hello","variant":"base","wallMs":21.4,"userMs":5,"sysMs":9,"maxRSSMB":36.6,"exit":0,"workload":"hello"}
+{"scenario":"startup-hello","variant":"pr","wallMs":22.1,"userMs":7,"sysMs":6,"maxRSSMB":38.5,"exit":0,"workload":"hello"}

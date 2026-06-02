@@ -1,0 +1,2 @@
+{"scenario":"alloc-strings","variant":"base","wallMs":100.7,"userMs":73,"sysMs":41,"maxRSSMB":100.9,"exit":0,"workload":"sink=450002"}
+{"scenario":"alloc-strings","variant":"pr","wallMs":97.8,"userMs":71,"sysMs":37,"maxRSSMB":100.7,"exit":0,"workload":"sink=450002"}

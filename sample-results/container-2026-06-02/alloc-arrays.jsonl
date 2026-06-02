@@ -1,0 +1,2 @@
+{"scenario":"alloc-arrays","variant":"base","wallMs":249.1,"userMs":270,"sysMs":43,"maxRSSMB":74.8,"exit":0,"workload":"sink=15000000"}
+{"scenario":"alloc-arrays","variant":"pr","wallMs":261,"userMs":279,"sysMs":39,"maxRSSMB":75.8,"exit":0,"workload":"sink=15000000"}

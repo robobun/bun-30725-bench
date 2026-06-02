@@ -1,0 +1,2 @@
+{"scenario":"crypto-hash-churn","variant":"base","wallMs":80.5,"userMs":54,"sysMs":19,"maxRSSMB":65.9,"exit":0,"workload":"sink=30423"}
+{"scenario":"crypto-hash-churn","variant":"pr","wallMs":70.8,"userMs":47,"sysMs":23,"maxRSSMB":63.8,"exit":0,"workload":"sink=30423"}

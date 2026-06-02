@@ -1,0 +1,2 @@
+{"scenario":"alloc-typed-arrays","variant":"base","wallMs":110.1,"userMs":91,"sysMs":36,"maxRSSMB":67.7,"exit":0,"workload":"sink=14999850000"}
+{"scenario":"alloc-typed-arrays","variant":"pr","wallMs":115.9,"userMs":91,"sysMs":36,"maxRSSMB":67.8,"exit":0,"workload":"sink=14999850000"}

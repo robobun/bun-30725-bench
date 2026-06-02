@@ -1,0 +1,2 @@
+{"scenario":"alloc-closures","variant":"base","wallMs":91.7,"userMs":69,"sysMs":49,"maxRSSMB":70.8,"exit":0,"workload":"sink=18816"}
+{"scenario":"alloc-closures","variant":"pr","wallMs":81.8,"userMs":76,"sysMs":28,"maxRSSMB":71.8,"exit":0,"workload":"sink=18816"}

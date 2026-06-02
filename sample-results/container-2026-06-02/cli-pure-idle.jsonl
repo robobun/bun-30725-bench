@@ -1,0 +1,2 @@
+{"scenario":"cli-pure-idle","variant":"base","idleSecs":60,"totalCpuSecs":0.11,"rssAt10sMB":33,"rssAtEndMB":32.8,"workload":"rssMB=31.7"}
+{"scenario":"cli-pure-idle","variant":"pr","idleSecs":60,"totalCpuSecs":0.12,"rssAt10sMB":32.6,"rssAtEndMB":32.5,"workload":"rssMB=29.6"}

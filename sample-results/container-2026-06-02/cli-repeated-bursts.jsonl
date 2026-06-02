@@ -1,0 +1,2 @@
+{"scenario":"cli-repeated-bursts","variant":"base","idleSecs":60,"totalCpuSecs":0.4,"rssAt10sMB":74.7,"rssAtEndMB":77.5,"workload":"heapMB=38.64 rssMB=71.8"}
+{"scenario":"cli-repeated-bursts","variant":"pr","idleSecs":60,"totalCpuSecs":0.49,"rssAt10sMB":74.2,"rssAtEndMB":37.5,"workload":"heapMB=0.22 rssMB=34.9"}

@@ -1,0 +1,2 @@
+{"scenario":"spawn-chain","variant":"base","wallMs":811,"userMs":477,"sysMs":321,"maxRSSMB":37.5,"exit":0,"workload":"done"}
+{"scenario":"spawn-chain","variant":"pr","wallMs":1031.6,"userMs":529,"sysMs":413,"maxRSSMB":36.4,"exit":0,"workload":"done"}
